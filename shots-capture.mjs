@@ -1,4 +1,4 @@
-// Capture the 4 WORDSCALE screenshots with headless home Chrome via
+// Capture the 4 BANK OR TIP screenshots with headless home Chrome via
 // Playwright: serve game/ over HTTP, open each ?shot= scene, wait for the
 // ready flag, capture 1280x480, verify size and dimensions.
 // Usage: node shots-capture.mjs   (run from the word-game directory)

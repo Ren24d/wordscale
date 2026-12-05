@@ -320,7 +320,7 @@ if (typeof document !== 'undefined') {
   const particles = createParticles();
   const audio = createAudio();
   const visualRng = fork(seed, 'visuals');
-  const ui = { banner: null, bannerUntil: 0, pointerX: 0, pointerY: 0, bestScore: 0 };
+  const ui = { banner: null, bannerUntil: 0, pointerX: 0, pointerY: 0, bestScore: 0, bankLabel: null, caption: null };
 
   feel.reducedMotion = window.matchMedia
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -340,7 +340,7 @@ if (typeof document !== 'undefined') {
   canvas.addEventListener('pointerdown', () => ensureAudio(audio));
   window.addEventListener('keydown', () => ensureAudio(audio));
 
-  const BEST_KEY = 'wordscale-best';
+  const BEST_KEY = 'bankortip-best';
   try {
     const saved = window.localStorage.getItem(BEST_KEY);
     if (saved !== null) ui.bestScore = Math.max(0, Number.parseInt(saved, 10) || 0);
@@ -375,7 +375,7 @@ if (typeof document !== 'undefined') {
       if (game.screen === SCREEN_WIN) recordBest(score);
     }
     if (game.screen !== lastScreen) {
-      statusEl.textContent = `WORDSCALE: ${game.screen}. Score ${score}.`;
+      statusEl.textContent = `BANK OR TIP: ${game.screen}. Score ${score}.`;
       lastScreen = game.screen;
     }
   }
@@ -431,6 +431,8 @@ if (typeof document !== 'undefined') {
       ui.banner = staged.banner;
       ui.bannerUntil = game.tick + 150;
     }
+    if (staged.bankLabel) ui.bankLabel = staged.bankLabel;
+    if (staged.caption) ui.caption = staged.caption;
     if (staged.floats) {
       for (const f of staged.floats) floatText(particles, f.x, f.y, f.text, f.color);
     }

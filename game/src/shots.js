@@ -227,8 +227,17 @@ export function stageShot(name, game) {
     input.panRight = true;
     stepOnce(game, input);
     return {
-      banner: { title: 'TIP WARNING  ·  BANK NOW OR RISK IT', kind: 'bad' },
+      banner: { title: 'TIP WARNING  ·  BANK 36 NOW, OR RISK IT FOR ×2', kind: 'bad' },
       floats: [],
+      // v2: the bank button names the amount at stake, and the caption
+      // under END ROUND shows the two different correct answers as
+      // arithmetic. Hyphens, not em dashes (R-02). Verified from the
+      // weight table: SEA = S2+E1+A1 = 4, 3 letters. Right pan: diff
+      // |9-4| = 5, safe, no balance bonus (5 > 2); 2nd word scores
+      // 4 x 3 x 2 = 24, load 36 + 24 = 60. Left pan: diff |9+4-0| = 13
+      // > 12, TIP, the whole unbanked 36 is lost.
+      bankLabel: 'BANK 36 (Space)',
+      caption: ['SEA RIGHT: diff 5, safe - load 60.', 'SEA LEFT: diff 13 - TIP, lose 36.'],
     };
   }
 

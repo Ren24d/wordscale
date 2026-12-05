@@ -65,8 +65,8 @@ function tiltRad(leftW, rightW) {
   return ((leftW - rightW) / ZONE.redMax) * 0.227;
 }
 
-function panCenters(leftW, rightW) {
-  const s = LAYOUT.scale;
+function panCenters(leftW, rightW, s) {
+  s = s || LAYOUT.scale;
   const a = tiltRad(leftW, rightW);
   const dx = s.beamHalf * Math.cos(a);
   const dy = s.beamHalf * Math.sin(a);
@@ -103,18 +103,19 @@ function drawHelpPanel(ctx) {
 }
 
 const PAYOFF_LINES = [
-  ['ONE WORD CAN PAY', 'head'],
+  ['THE GAMBLE', 'head'],
   ['FLY (7) sits on the left.', ''],
   ['BANK 21 NOW, OR KEEP', ''],
   ['LOADING FOR ×2.', ''],
-  ['ZEST  9 × 4 × 2 × 1.5', 'bold'],
+  ['ZEST 9 × 4 × 2 × 1.5', 'bold'],
   ['= 108', 'big'],
   ['Pans 7 vs 9: BALANCED', ''],
   ['+50%. LOAD 129 TO BANK.', ''],
   ['Seed 33997: a real deal.', ''],
-  ['A 7-letter rack holds at', ''],
-  ['most two words, so ×2 is', ''],
-  ['the real ceiling.', ''],
+  ['TIP at diff over 12 loses', ''],
+  ['the whole load. 3 tips', ''],
+  ['end the run.', ''],
+  ['WIN: BANK 500 IN 12 ROUNDS.', 'bold'],
 ];
 
 // The cover's payoff panel: the biggest single word real play can pay,
@@ -139,15 +140,15 @@ function drawPayoffPanel(ctx) {
       y += 24;
     } else if (kind === 'bold') {
       // INK, not TEAL: teal 13px bold on PAPER_SOFT was 4.14:1 (fails
-      // WCAG AA 4.5:1); INK is 11.73:1. The 34px '= 108' stays teal
+      // WCAG AA 4.5:1); INK is 11.73:1. The 40px '= 108' stays teal
       // (large text, passes at 3.0:1).
       text(ctx, line, p.x + 14, y, `800 13px ${FONT}`, INK);
       y += 20;
     } else if (kind === 'big') {
-      // A 34px line needs leading above it: its caps rise ~24px over
+      // A 40px line needs leading above it: its caps rise ~28px over
       // its baseline, so without the gap it would strike the line above.
       y += 24;
-      text(ctx, line, p.x + 14, y, `800 34px ${FONT}`, TEAL);
+      text(ctx, line, p.x + 14, y, `800 40px ${FONT}`, TEAL);
       y += 40;
     } else {
       text(ctx, line, p.x + 14, y, `400 13px ${FONT}`, INK);
@@ -235,9 +236,12 @@ function drawCrack(ctx, x, y, len) {
   ctx.stroke();
 }
 
-function drawScale(ctx, game, selectedPan) {
-  const s = LAYOUT.scale;
-  const pans = panCenters(game.leftWeight, game.rightWeight);
+// scaleLayout overrides LAYOUT.scale (title screen only): the v2 cover
+// drops the demo scale so the gamble strip clears the beam. Play screens
+// always use LAYOUT.scale, unchanged.
+function drawScale(ctx, game, selectedPan, scaleLayout) {
+  const s = scaleLayout || LAYOUT.scale;
+  const pans = panCenters(game.leftWeight, game.rightWeight, s);
   const diff = Math.abs(game.leftWeight - game.rightWeight);
   const zone = zoneOf(diff);
 
@@ -405,7 +409,9 @@ function drawButtons(ctx, game, ui) {
   const canSubmit = game.current.length >= 3;
   const canBank = game.load.length > 0;
   drawButton(ctx, b.submit, 'SUBMIT  (Enter)', TEAL, hover(b.submit), canSubmit, WHITE);
-  drawButton(ctx, b.bank, 'BANK  (Space)', BRASS, hover(b.bank), canBank, INK);
+  // ui.bankLabel is set only by the decision-shot staging ('BANK 36
+  // (Space)'): live play and the gameplay shot keep 'BANK  (Space)'.
+  drawButton(ctx, b.bank, ui.bankLabel || 'BANK  (Space)', BRASS, hover(b.bank), canBank, INK);
   ctx.globalAlpha = 1;
   ctx.fillStyle = PAPER_SOFT;
   rr(ctx, b.endRound.x, b.endRound.y, b.endRound.w, b.endRound.h, 6);
@@ -414,7 +420,14 @@ function drawButtons(ctx, game, ui) {
   ctx.lineWidth = 2;
   ctx.stroke();
   text(ctx, 'END ROUND  (Shift+Enter)', b.endRound.x + b.endRound.w / 2, b.endRound.y + b.endRound.h / 2 + 6, `800 15px ${FONT}`, INK, 'center');
-  text(ctx, 'Bank now, or keep loading for x2.', 1152, b.endRound.y + b.endRound.h + 20, `600 12px ${FONT}`, BRASS_DARK, 'center');
+  if (ui.caption) {
+    // Decision-shot caption only (SEA RIGHT/LEFT arithmetic, 16px bold
+    // INK). Live play and the gameplay shot keep the generic line below.
+    text(ctx, ui.caption[0], 1152, b.endRound.y + b.endRound.h + 20, `800 16px ${FONT}`, INK, 'center');
+    text(ctx, ui.caption[1], 1152, b.endRound.y + b.endRound.h + 40, `800 16px ${FONT}`, INK, 'center');
+  } else {
+    text(ctx, 'Bank now, or keep loading for x2.', 1152, b.endRound.y + b.endRound.h + 20, `600 12px ${FONT}`, BRASS_DARK, 'center');
+  }
 }
 
 function drawBanner(ctx, ui, tick) {
@@ -432,23 +445,41 @@ function drawBanner(ctx, ui, tick) {
 function drawTitle(ctx, game, ui) {
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, FIELD.width, FIELD.height);
-  try { ctx.letterSpacing = '6px'; } catch (e) { /* older canvas: ignore */ }
-  text(ctx, 'WORDSCALE', 640, 108, `900 64px ${FONT}`, INK, 'center');
+  try { ctx.letterSpacing = '4px'; } catch (e) { /* older canvas: ignore */ }
+  text(ctx, 'BANK OR TIP', 640, 128, `900 64px ${FONT}`, INK, 'center');
   try { ctx.letterSpacing = '0px'; } catch (e) { /* ignore */ }
-  text(ctx, 'WORDS HAVE WEIGHT', 640, 138, `800 20px ${FONT}`, BRASS_DARK, 'center');
+  // Subtitle in BrassDark (4.77:1 on parchment). Brass was 2.47:1 and
+  // failed; never use Brass for text.
+  text(ctx, 'WORDS HAVE WEIGHT', 640, 162, `800 24px ${FONT}`, BRASS_DARK, 'center');
+  // The gamble strip (v2): white bold 20px on vermilion (5.44:1), 34px
+  // tall, width follows the text + 28px padding each side. Hyphen, not
+  // em dash (R-02).
+  const stripText = 'BANK 21 NOW - OR KEEP LOADING FOR ×2';
+  ctx.font = `800 20px ${FONT}`;
+  const stripW = Math.ceil(ctx.measureText(stripText).width) + 56;
+  const stripX = 640 - stripW / 2;
+  ctx.fillStyle = RED;
+  rr(ctx, stripX, 178, stripW, 34, 6);
+  ctx.fill();
+  text(ctx, stripText, 640, 201, `800 20px ${FONT}`, WHITE, 'center');
   drawHelpPanel(ctx);
   drawPayoffPanel(ctx);
   // The demo scale: FLY left (7) vs ZEST right (9), seed 33997. The
   // biggest single word real play can pay: ZEST 9 x 4 x 2 x 1.5 = 108,
   // pans 7 vs 9, balanced, load 129 to bank.
+  // v2: beam at pivotY 238 (strip bottom 212 + 26px clearance), pans at
+  // 300. Stand base, WEIGH IN button and footer do NOT move.
   const demo = { leftWords: [{ word: 'FLY' }], rightWords: [{ word: 'ZEST' }], leftWeight: 7, rightWeight: 9 };
-  drawScale(ctx, demo, null);
+  drawScale(ctx, demo, null, { ...LAYOUT.scale, pivotY: 238 });
   const b = LAYOUT.buttons.start;
   const hover = ui.pointerX >= b.x && ui.pointerX <= b.x + b.w && ui.pointerY >= b.y && ui.pointerY <= b.y + b.h;
   drawButton(ctx, b, 'WEIGH IN  (Enter)', BRASS, hover, true, INK);
   text(ctx, '480 WORDS · 12 ROUNDS · 3 CHAINS · 500 TO WIN', 640, 470, `700 15px ${FONT}`, INK, 'center');
   if (ui.bestScore > 0) {
-    text(ctx, `BEST SCORE ${ui.bestScore}`, 640, 168, `800 15px ${FONT}`, TEAL, 'center');
+    // Between the strip (ends 212) and the beam (top edge ~233): the
+    // only free slot in the title block now that the subtitle sits at
+    // 162. Live play only; shot mode never shows it (bestScore 0).
+    text(ctx, `BEST SCORE ${ui.bestScore}`, 640, 226, `800 15px ${FONT}`, TEAL, 'center');
   }
 }
 

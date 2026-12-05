@@ -1,4 +1,4 @@
-// WORDSCALE submission builder (Node 22, standard library only).
+// BANK OR TIP submission builder (Node 22, standard library only).
 //
 // What the game is: the game/ directory next to this file, plain static
 // files a desktop browser loads offline (game/index.html plus its ES

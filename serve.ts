@@ -22,4 +22,4 @@ const server = createServer((req, res) => {
   res.end(readFileSync(path));
 });
 
-server.listen(8081, () => console.log('WORDSCALE at http://localhost:8081'));
+server.listen(8081, () => console.log('BANK OR TIP at http://localhost:8081'));
