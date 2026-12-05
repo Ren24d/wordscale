@@ -90,7 +90,10 @@ function drawHelpPanel(ctx) {
       text(ctx, line, p.x + 14, y, `800 17px ${FONT}`, INK);
       y += 24;
     } else if (kind === 'bold') {
-      text(ctx, line, p.x + 14, y, `800 13px ${FONT}`, TEAL);
+      // INK, not TEAL: teal 13px bold on PAPER_SOFT was 4.14:1 (fails
+      // WCAG AA 4.5:1); INK is 11.73:1. The 34px '= 108' stays teal
+      // (large text, passes at 3.0:1).
+      text(ctx, line, p.x + 14, y, `800 13px ${FONT}`, INK);
       y += 20;
     } else {
       text(ctx, line, p.x + 14, y, `400 13px ${FONT}`, INK);
@@ -135,7 +138,10 @@ function drawPayoffPanel(ctx) {
       text(ctx, line, p.x + 14, y, `800 17px ${FONT}`, INK);
       y += 24;
     } else if (kind === 'bold') {
-      text(ctx, line, p.x + 14, y, `800 13px ${FONT}`, TEAL);
+      // INK, not TEAL: teal 13px bold on PAPER_SOFT was 4.14:1 (fails
+      // WCAG AA 4.5:1); INK is 11.73:1. The 34px '= 108' stays teal
+      // (large text, passes at 3.0:1).
+      text(ctx, line, p.x + 14, y, `800 13px ${FONT}`, INK);
       y += 20;
     } else if (kind === 'big') {
       // A 34px line needs leading above it: its caps rise ~24px over

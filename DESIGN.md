@@ -149,12 +149,13 @@ A word that leaves the pans within 2 scores +50%.
     Lowering the threshold was measured and rejected: tipOver 11
     gives TIP-reachable racks 3.4% but drops efficient play to
     96-97/100 and good-not-optimal play to 59-70/100 while the
-    3-TIP chance stays ~0.03%; tipOver 10 gives 9.2-9.6% of racks and
+    3-TIP chance stays ~0.03%; tipOver 10 gives 9.9-10.8% of racks and
     1/100 careless chain-losses but drops efficient to 95/100 and
     good-not-optimal to 53-63/100, and makes any 11- or 12-weight word
     TIP on an empty pan (heavy words become unplayable openers). (The
     first version of this note said 10.4% of racks at tipOver 10;
-    re-measured 1-2000 seeds it is 9.2-9.6%.) No threshold makes CHAINS BROKEN live without breaking the tuning
+    re-measured 1-2000 seeds, pairs-disjoint only it is 9.2-9.6%, and
+    counting single-word TIPs of 11/12-weight words it is 9.9-10.8%.) No threshold makes CHAINS BROKEN live without breaking the tuning
     the game is balanced on, so the design is honest instead: TIP
     stays at over 12 as the punishment for greedy same-pan loading,
     the rules and screens say so plainly, and the UI stops promising
