@@ -221,7 +221,7 @@ v2 HARUS memakai pasangan di bawah ini; pasangan lain butuh pengukuran baru
 | Teal di Parchment | **4,59:1** | ✓ | Angka `= 108` (40px) — Teal HANYA di atas Parchment |
 | Brass `#C98A1B` di Parchment | **2,47:1** | ✗ | DILARANG untuk teks (ini warna subtitle v1 — perbaiki ke BrassDark) |
 | Putih di Brass | **2,94:1** | ✗ | DILARANG — ini kegagalan QA v1 #1 |
-| Teal di panel krem gelap (`#EFE3CC`) | **4,31:1** | ✗ | DILARANG — dekat dengan kegagalan QA v1 #2 (4,14:1) |
+| Teal di panel krem gelap (`#EFE3CC`) | **4,14:1** | ✗ | DILARANG — dekat dengan kegagalan QA v1 #2 (4,14:1) |
 
 Aturan: teks < 14px tidak ada di shot 01/03. Teks kecil (14–17px) ≥ 4,5:1.
 Teks besar (≥ 24px atau bold besar) ≥ 3,0:1 — semua pasangan di atas
