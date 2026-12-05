@@ -136,18 +136,25 @@ A word that leaves the pans within 2 scores +50%.
     the swap (99/100 wins unchanged).
 11. **TIP is a rare guard-rail, not a live threat (fix round, QA P1-3:
     option (b)).** Measured, 500-2000 seeds: only 6/500 racks (1.2%)
-    can reach a TIP at all; the heaviest single word weighs 11, so
-    one word can never TIP; careless play tips 0.04/run and 0 of 2000
-    careless runs ever reached 3 TIPs, so the "CHAINS BROKEN" lose
-    path is practically dead and the live lose path is OUT OF ROUNDS.
+    can reach a TIP at all; the heaviest word that can ever be dealt
+    weighs 12, so one word can never TIP (12 is not over 12). The two
+    heavier list words, ANXIETY (14) and DESKTOP (13), can never be
+    dealt at all: no 5-letter target covers their letters, and neither
+    appeared in 100,000 seeds. (The first version of this note said
+    the heaviest single word weighs 11; that was wrong as a list fact:
+    12-weight words ABILITY, ADVISOR, and ZESTY can all be dealt.)
+    Careless play tips 0.04/run and 0 of 2000 careless runs ever
+    reached 3 TIPs, so the "CHAINS BROKEN" lose path is practically
+    dead and the live lose path is OUT OF ROUNDS.
     Lowering the threshold was measured and rejected: tipOver 11
     gives TIP-reachable racks 3.4% but drops efficient play to
     96-97/100 and good-not-optimal play to 59-70/100 while the
-    3-TIP chance stays ~0.03%; tipOver 10 gives 10.4% of racks and
+    3-TIP chance stays ~0.03%; tipOver 10 gives 9.2-9.6% of racks and
     1/100 careless chain-losses but drops efficient to 95/100 and
-    good-not-optimal to 53-63/100, and makes any 11-weight word TIP
-    on an empty pan (heavy words become unplayable openers). No
-    threshold makes CHAINS BROKEN live without breaking the tuning
+    good-not-optimal to 53-63/100, and makes any 11- or 12-weight word
+    TIP on an empty pan (heavy words become unplayable openers). (The
+    first version of this note said 10.4% of racks at tipOver 10;
+    re-measured 1-2000 seeds it is 9.2-9.6%.) No threshold makes CHAINS BROKEN live without breaking the tuning
     the game is balanced on, so the design is honest instead: TIP
     stays at over 12 as the punishment for greedy same-pan loading,
     the rules and screens say so plainly, and the UI stops promising
@@ -161,6 +168,22 @@ A word that leaves the pans within 2 scores +50%.
     and careless averages did not move (527.66 and 242.84 before the
     word swap), which confirms the stall only ever bit the short
     autopilot at tipOver 12.
+13. **Cover stages the biggest real payoff (fix round 2).** The title
+    screen used to show CRANE (8) vs PLANT (9) on the demo scale: the
+    smallest interesting numbers, not the biggest. Measured over real
+    deals, the largest single-word payoff the game can really pay is
+    ZEST +108. Seed 33997 deals rack TSZELFY (target ZESTY); FLY left
+    scores 7 x 3 = 21, ZEST right as the 2nd word scores
+    9 x 4 x 2 x 1.5 = 108, pans 7 vs 9, balanced, load 129 to bank,
+    verified by playing the seed for real in Node. The higher pairs
+    on paper, VEX + ZANY / QUIZ at 120, can never be dealt (no
+    5-letter target covers their letters; neither appeared in 300,000
+    seeds), so 108 is the true maximum, not just the biggest found.
+    The cover now shows FLY vs ZEST on the demo scale plus a payoff
+    panel with the formula, the BANK-21-or-keep-loading decision that
+    produced it, and the seed, so the first frame a judge sees is the
+    game's real ceiling. The title, the HOW TO PLAY panel, the WEIGH
+    IN button, and the footer are unchanged.
 
 ## Structure (one file, one job)
 

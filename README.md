@@ -31,6 +31,12 @@ points in 12 rounds to win.
   3 letters) as the first word scores 5 x 3 = 15. BAT (weight 5,
   3 letters) as the second word, leaving the pans 5 vs 5, scores
   5 x 3 x 2 x 1.5 = 45.
+- Biggest single word in real play (the cover, screenshot 01):
+  ZEST +108. Seed 33997 deals rack TSZELFY (target ZESTY); FLY
+  left scores 7 x 3 = 21, then ZEST right as the 2nd word scores
+  9 x 4 x 2 x 1.5 = 108, pans 7 vs 9, balanced, load 129 to bank.
+  The 120-point pairs on paper (VEX + ZANY / QUIZ) can never be
+  dealt, so 108 is the true maximum, not just the biggest found.
 - Load multiplier: 1st unbanked word x1, 2nd x2, 3rd+ x3. A 7-tile
   rack holds at most two words, so x3 is out of reach in practice:
   the HUD shows the multiplier the load actually earned (x1 or x2)
@@ -38,8 +44,10 @@ points in 12 rounds to win.
 - Invalid word: -5 banked score, never below 0.
 - TIP (difference over 12): the unbanked load is lost, one chain breaks.
   TIP is rare by design: only 6 of 500 racks can even reach one, and
-  no single word weighs enough to TIP alone, so the live way to lose
-  is running out of rounds. Three TIPs still end the run.
+  no single word weighs enough to TIP alone (the heaviest word that
+  can ever be dealt weighs 12; ANXIETY at 14 can never be dealt), so
+  the live way to lose is running out of rounds. Three TIPs still end
+  the run.
 
 ## Measured tuning (tuning-matrix.mjs, 100 seeded runs per strategy)
 

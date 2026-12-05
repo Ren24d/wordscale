@@ -89,7 +89,7 @@ function findRiskyDeal() {
 // is the split plan: when a rack splits into two words whose combined
 // banked score beats the single best word, play the pair (first word left,
 // second right, for the balance bonus); otherwise the best single word.
-// A longest-first autopilot only wins 67/100; the split plan wins 99/100,
+// A longest-first autopilot only wins 65/100; the split plan wins 99/100,
 // which is the honest efficient benchmark. Careless play is shortest-first
 // on the same pan: it chases the load, never balances, and loses 0/100.
 const plans = new WeakMap();

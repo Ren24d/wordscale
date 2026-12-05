@@ -99,6 +99,57 @@ function drawHelpPanel(ctx) {
   }
 }
 
+const PAYOFF_LINES = [
+  ['ONE WORD CAN PAY', 'head'],
+  ['FLY (7) sits on the left.', ''],
+  ['BANK 21 NOW, OR KEEP', ''],
+  ['LOADING FOR ×2.', ''],
+  ['ZEST  9 × 4 × 2 × 1.5', 'bold'],
+  ['= 108', 'big'],
+  ['Pans 7 vs 9: BALANCED', ''],
+  ['+50%. LOAD 129 TO BANK.', ''],
+  ['Seed 33997: a real deal.', ''],
+  ['A 7-letter rack holds at', ''],
+  ['most two words, so ×2 is', ''],
+  ['the real ceiling.', ''],
+];
+
+// The cover's payoff panel: the biggest single word real play can pay,
+// with its formula and the BANK-or-keep-loading decision that produced
+// it. Seed 33997 deals FLY then ZEST from rack TSZELFY (target ZESTY):
+// FLY scores 7 x 3 = 21, ZEST as the 2nd word scores 9 x 4 x 2 x 1.5
+// = 108, pans 7 vs 9, balanced, load 129 to bank. The 120-point pairs
+// (VEX + ZANY / QUIZ) can never be dealt, so 108 is the real maximum;
+// see DESIGN.md deviation 13.
+function drawPayoffPanel(ctx) {
+  const p = { x: 1036, y: 54, w: 232, h: 414 };
+  ctx.fillStyle = PAPER_SOFT;
+  rr(ctx, p.x, p.y, p.w, p.h, 6);
+  ctx.fill();
+  ctx.strokeStyle = BRASS;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  let y = p.y + 26;
+  for (const [line, kind] of PAYOFF_LINES) {
+    if (kind === 'head') {
+      text(ctx, line, p.x + 14, y, `800 17px ${FONT}`, INK);
+      y += 24;
+    } else if (kind === 'bold') {
+      text(ctx, line, p.x + 14, y, `800 13px ${FONT}`, TEAL);
+      y += 20;
+    } else if (kind === 'big') {
+      // A 34px line needs leading above it: its caps rise ~24px over
+      // its baseline, so without the gap it would strike the line above.
+      y += 24;
+      text(ctx, line, p.x + 14, y, `800 34px ${FONT}`, TEAL);
+      y += 40;
+    } else {
+      text(ctx, line, p.x + 14, y, `400 13px ${FONT}`, INK);
+      y += 17;
+    }
+  }
+}
+
 function drawHud(ctx, game) {
   const loadSum = game.load.reduce((s, w) => s + w.score, 0);
   text(ctx, 'BANKED', 16, 28, `700 14px ${FONT}`, INK);
@@ -380,8 +431,11 @@ function drawTitle(ctx, game, ui) {
   try { ctx.letterSpacing = '0px'; } catch (e) { /* ignore */ }
   text(ctx, 'WORDS HAVE WEIGHT', 640, 138, `800 20px ${FONT}`, BRASS_DARK, 'center');
   drawHelpPanel(ctx);
-  // The demo scale: flat beam, CRANE left (8) vs PLANT right (9).
-  const demo = { leftWords: [{ word: 'CRANE' }], rightWords: [{ word: 'PLANT' }], leftWeight: 8, rightWeight: 9 };
+  drawPayoffPanel(ctx);
+  // The demo scale: FLY left (7) vs ZEST right (9), seed 33997. The
+  // biggest single word real play can pay: ZEST 9 x 4 x 2 x 1.5 = 108,
+  // pans 7 vs 9, balanced, load 129 to bank.
+  const demo = { leftWords: [{ word: 'FLY' }], rightWords: [{ word: 'ZEST' }], leftWeight: 7, rightWeight: 9 };
   drawScale(ctx, demo, null);
   const b = LAYOUT.buttons.start;
   const hover = ui.pointerX >= b.x && ui.pointerX <= b.x + b.w && ui.pointerY >= b.y && ui.pointerY <= b.y + b.h;
